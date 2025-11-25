@@ -3,6 +3,8 @@
 ### Overview
 This project provisions a mock e-commerce web application on Google Cloud Platform using Terraform. It demonstrates scalable infrastructure design with modular components including Compute Engine, Cloud SQL, Cloud Storage, and HTTP(S) Load Balancing.
 
+### Caution
+This setup is for testing purposes only
 ---
 
 ### Architecture
@@ -85,6 +87,11 @@ terraform/
 Ensure your app responds to `/health` with `200 OK` for load balancer and auto-healing to work properly.
 
 ---
+
+### Current Limitiations
+
+- There are several dependancies where if for example Health Check takes to long to deploy Load Balancer backend will fail to create even with explicit dependancy
+- VPC resources, service networking connection and static IP does not destroy through workflow. In turn VPC is not destroyed. Need further investigation
 
 ### Future Enhancements
 
