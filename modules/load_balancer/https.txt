@@ -1,0 +1,39 @@
+# When using custom SSL cert
+# resource "google_compute_ssl_certificate" "web_ssl" {
+#   name        = "ecommerce-ssl-cert"
+#   private_key = file("${path.module}/certs/private.key")
+#   certificate = file("${path.module}/certs/certificate.crt")
+# }
+
+# Using Google managed cert
+# resource "google_compute_managed_ssl_certificate" "web_ssl" {
+#   name = "ecommerce-managed-ssl"
+
+#   managed {
+#     domains = ["yourdomain.com"]
+#   }
+# }
+
+
+# resource "google_compute_target_https_proxy" "web_https_proxy" {
+#   name             = "ecommerce-https-proxy"
+#   url_map          = google_compute_url_map.web_map.self_link
+#   # ssl_certificates = [google_compute_ssl_certificate.web_ssl.self_link]
+#     # ssl_certificates = [google_compute_managed_ssl_certificate.web_ssl.self_link]
+
+# }
+
+# resource "google_compute_global_forwarding_rule" "web_https_forwarding_rule" {
+#   name                  = "ecommerce-https-forwarding-rule"
+#   target                = google_compute_target_https_proxy.web_https_proxy.self_link
+#   port_range            = "443"
+#   load_balancing_scheme = "EXTERNAL"
+#   ip_protocol           = "TCP"
+#   ip_address            = google_compute_global_address.web_ip.address
+  
+#   depends_on = [
+#     # google_compute_target_https_proxy.web_https_proxy,
+#     google_compute_global_address.web_ip
+#   ]
+
+# }
